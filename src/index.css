@@ -1,0 +1,353 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap");
+
+:root {
+  /* === MODERN DARK THEME BY DEFAULT === */
+  --primary: #4f46e5;
+  --primary-light: #818cf8;
+  --primary-dark: #3730a3;
+  --secondary: #ec4899;
+  --secondary-light: #f472b6;
+  --secondary-dark: #be185d;
+
+  /* === CRYPTO SPECIFIC COLORS (VIBRANT) === */
+  --success: #10b981;
+  --success-light: #34d399;
+  --success-dark: #059669;
+  --success-bg: rgba(16, 185, 129, 0.15);
+
+  --danger: #ef4444;
+  --danger-light: #f87171;
+  --danger-dark: #dc2626;
+  --danger-bg: rgba(239, 68, 68, 0.15);
+
+  --warning: #f59e0b;
+  --warning-light: #fbbf24;
+  --warning-dark: #d97706;
+  --warning-bg: rgba(245, 158, 11, 0.15);
+
+  --info: #3b82f6;
+  --info-light: #60a5fa;
+  --info-dark: #2563eb;
+  --info-bg: rgba(59, 130, 246, 0.15);
+
+  /* === TEXT COLORS === */
+  --text: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-tertiary: #64748b;
+  --text-h: #ffffff;
+  --text-h2: #f8fafc;
+
+  /* === BACKGROUND COLORS (DEEP SPACE / GLASS) === */
+  --bg-base: #06080e;
+  --bg-accent: radial-gradient(
+      circle at 10% 20%,
+      rgba(99, 102, 241, 0.1) 0%,
+      rgba(6, 8, 14, 0) 50%
+    ),
+    radial-gradient(
+      circle at 90% 80%,
+      rgba(236, 72, 153, 0.1) 0%,
+      rgba(6, 8, 14, 0) 50%
+    );
+  --bg: #06080e;
+  --bg-secondary: rgba(15, 23, 42, 0.4);
+  --bg-tertiary: rgba(30, 41, 59, 0.5);
+  --bg-overlay: rgba(6, 8, 14, 0.8);
+
+  /* === BORDER & DIVIDER === */
+  --border: rgba(255, 255, 255, 0.08);
+  --border-light: rgba(255, 255, 255, 0.12);
+  --border-dark: rgba(255, 255, 255, 0.04);
+
+  /* === SURFACE & CARDS (GLASSMORPHISM) === */
+  --surface: rgba(15, 23, 42, 0.45);
+  --card-bg: rgba(15, 23, 42, 0.6);
+  --card-border: rgba(255, 255, 255, 0.1);
+
+  /* === ACCENT & INTERACTIVE === */
+  --accent: #8b5cf6;
+  --accent-light: #a78bfa;
+  --accent-bg: rgba(139, 92, 246, 0.15);
+  --accent-border: rgba(139, 92, 246, 0.5);
+
+  /* === CODE & TECHNICAL === */
+  --code-bg: rgba(15, 23, 42, 0.8);
+  --code-text: #e2e8f0;
+  --code-border: rgba(255, 255, 255, 0.1);
+
+  /* === SPECIAL STATES === */
+  --social-bg: rgba(30, 41, 59, 0.5);
+  --hover-bg: rgba(255, 255, 255, 0.05);
+  --active-bg: rgba(255, 255, 255, 0.1);
+  --disabled-text: #64748b;
+  --disabled-bg: rgba(30, 41, 59, 0.3);
+
+  /* === SHADOWS & GLOWS (NEON) === */
+  --shadow-glow: 0 0 15px rgba(99, 102, 241, 0.2);
+  --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --shadow-sm: 0 4px 16px 0 rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 12px 40px 0 rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 20px 50px 0 rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 30px 60px 0 rgba(0, 0, 0, 0.6);
+
+  /* === TYPOGRAPHY === */
+  --sans: "Inter", system-ui, -apple-system, sans-serif;
+  --heading: "Outfit", system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* === RESPONSIVE FONT SIZE === */
+  --font-base: clamp(0.875rem, 1.5vw, 1rem);
+  --font-sm: clamp(0.75rem, 1.2vw, 0.875rem);
+  --font-xs: clamp(0.65rem, 1vw, 0.75rem);
+  --font-md: clamp(0.95rem, 1.8vw, 1.125rem);
+  --font-lg: clamp(1.05rem, 2vw, 1.25rem);
+  --font-xl: clamp(1.25rem, 2.5vw, 1.5rem);
+  --font-2xl: clamp(1.5rem, 3.5vw, 2rem);
+  --font-3xl: clamp(1.875rem, 4.5vw, 2.5rem);
+  --font-4xl: clamp(2.5rem, 6vw, 3.5rem);
+
+  /* === RESPONSIVE SPACING === */
+  --space-xs: clamp(0.25rem, 0.5vw, 0.5rem);
+  --space-sm: clamp(0.5rem, 1vw, 0.75rem);
+  --space-md: clamp(1rem, 2vw, 1.25rem);
+  --space-lg: clamp(1.5rem, 3vw, 2rem);
+  --space-xl: clamp(2rem, 4vw, 3rem);
+  --space-2xl: clamp(2.5rem, 5vw, 4rem);
+
+  /* === RESPONSIVE RADIUS === */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  /* === CONTAINER WIDTH === */
+  --container-width: clamp(280px, 95vw, 1600px);
+
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-base);
+  background-image: var(--bg-accent);
+  background-attachment: fixed;
+  color: var(--text);
+  font: var(--font-base) / 1.6 var(--sans);
+  letter-spacing: 0.2px;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Glassmorphism scrollbar */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--border-light);
+  border-radius: 10px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+#root {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-md);
+}
+
+/* Stunning Typography Drophadows & Gradients */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--heading);
+  color: var(--text-h);
+  margin: var(--space-md) 0 var(--space-sm);
+  font-weight: 600;
+}
+
+h1 {
+  font-size: var(--font-4xl);
+  letter-spacing: -1.5px;
+  background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: var(--shadow-glow);
+}
+
+h2 {
+  font-size: var(--font-3xl);
+  letter-spacing: -1px;
+}
+
+h3 {
+  font-size: var(--font-2xl);
+  letter-spacing: -0.5px;
+}
+
+h4 {
+  font-size: var(--font-xl);
+}
+
+h5,
+h6 {
+  font-size: var(--font-lg);
+}
+
+p {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--font-base);
+  line-height: 1.6;
+}
+
+small {
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+}
+
+a {
+  color: var(--primary-light);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+a:hover {
+  color: var(--accent-light);
+  text-shadow: 0 0 8px rgba(167, 139, 250, 0.4);
+}
+
+/* Subtle animations for input elements */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Utility classes for animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(99, 102, 241, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+  }
+}
+
+.animate-in {
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+[data-theme="light"] {
+  /* === LIGHT THEME VARIABLES (Aurora Frost) === */
+  --text: #334155;
+  --text-secondary: #64748b;
+  --text-tertiary: #94a3b8;
+  --text-h: #0f172a;
+  --text-h2: #1e293b;
+
+  /* === BACKGROUND COLORS (AURORA LIGHT GLASS) === */
+  --bg-base: #eff6ff; /* Soft frosty blue base */
+  --bg-accent: radial-gradient(
+      circle at 15% 50%,
+      rgba(224, 231, 255, 0.8) 0%,
+      rgba(239, 246, 255, 0) 60%
+    ),
+    radial-gradient(
+      circle at 85% 30%,
+      rgba(252, 231, 243, 0.8) 0%,
+      rgba(239, 246, 255, 0) 60%
+    );
+  --bg: #eff6ff;
+  --bg-secondary: rgba(255, 255, 255, 0.6);
+  --bg-tertiary: rgba(255, 255, 255, 0.8);
+  --bg-overlay: rgba(255, 255, 255, 0.7);
+
+  /* === BORDER & DIVIDER === */
+  --border: rgba(255, 255, 255, 1);
+  --border-light: rgba(255, 255, 255, 0.8);
+  --border-dark: rgba(99, 102, 241, 0.15);
+
+  /* === SURFACE & CARDS (FROST GLASS) === */
+  --surface: rgba(255, 255, 255, 0.5);
+  --card-bg: rgba(255, 255, 255, 0.55);
+  --card-border: rgba(255, 255, 255, 0.8);
+
+  /* === ACCENT & INTERACTIVE === */
+  --accent: #4f46e5;
+  --accent-light: #6366f1;
+  --accent-bg: rgba(79, 70, 229, 0.1);
+  --accent-border: rgba(79, 70, 229, 0.4);
+
+  /* === SPECIAL STATES === */
+  --social-bg: rgba(255, 255, 255, 0.6);
+  --hover-bg: rgba(255, 255, 255, 0.9);
+  --active-bg: rgba(99, 102, 241, 0.1);
+  --disabled-text: #94a3b8;
+  --disabled-bg: rgba(241, 245, 249, 0.6);
+
+  /* === COLOR PALETTE OVERRIDES FOR LIGHT THEME (VIBRANT) === */
+  --success: #059669;
+  --success-light: #10b981;
+  --success-bg: rgba(16, 185, 129, 0.15);
+  --danger: #dc2626;
+  --danger-light: #ef4444;
+  --danger-bg: rgba(239, 68, 68, 0.15);
+
+  /* === SHADOWS & GLOWS (SOFTER FOR LIGHT THEME) === */
+  --shadow-glow: 0 8px 30px rgba(99, 102, 241, 0.15);
+  --shadow: 0 8px 32px 0 rgba(30, 41, 59, 0.04);
+  --shadow-sm: 0 4px 16px 0 rgba(30, 41, 59, 0.02);
+  --shadow-md: 0 12px 40px 0 rgba(30, 41, 59, 0.06);
+  --shadow-lg: 0 20px 50px 0 rgba(30, 41, 59, 0.08);
+  --shadow-xl: 0 30px 60px 0 rgba(30, 41, 59, 0.1);
+
+  color-scheme: light;
+}
+
+[data-theme="light"] h1 {
+  background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 4px 15px rgba(67, 56, 202, 0.2);
+}
