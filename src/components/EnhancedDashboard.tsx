@@ -4,13 +4,11 @@
  */
 
 import React, { useState, useCallback, useMemo } from "react";
-import { RefreshCw, Settings, ChevronDown, ChevronUp } from "lucide-react";
+import { RefreshCw, ChevronDown, ChevronUp } from "lucide-react";
 import { Header } from "./Header";
 import { Button } from "./Button";
 import { PriceCard, type CryptoPriceData } from "./PriceCard";
 import { AlertSection } from "./AlertSection";
-import { ChartSection, type ChartDataPoint } from "./ChartSection";
-import { TrackedCoinsList, type TrackedCoin } from "./TrackedCoinsList";
 import { useSheetData } from "../hooks/useSheetData";
 import { createPriceAlert } from "../services/priceAlertService";
 import type { PriceAlert } from "../services/priceAlertService";
@@ -32,12 +30,9 @@ export const EnhancedDashboard: React.FC<EnhancedDashboardProps> = ({
   sheetGid = "0",
   title = "Crypto Dashboard",
   subtitle,
-  showCharts = true,
-  showTrackedCoins = true,
   priceAlertThreshold = 5,
 }) => {
   const { addToast } = useToast();
-  const [showSettings, setShowSettings] = useState(false);
   const [expandedSections, setExpandedSections] = useState<
     Record<string, boolean>
   >({
@@ -47,7 +42,6 @@ export const EnhancedDashboard: React.FC<EnhancedDashboardProps> = ({
     tracked: true,
   });
   const [priceAlerts, setPriceAlerts] = useState<PriceAlert[]>([]);
-  const [trackedCoins, setTrackedCoins] = useState<TrackedCoin[]>([]);
   const [priceHistory, setPriceHistory] = useState<CryptoPriceData[]>([]);
 
   // Convert Google Sheet URL to CSV export URL
@@ -167,63 +161,6 @@ export const EnhancedDashboard: React.FC<EnhancedDashboardProps> = ({
     setPriceHistory(cryptoData);
   }, [cryptoData, priceAlertThreshold, priceHistory]);
 
-  // Generate chart data
-  const chartData = useMemo<ChartDataPoint[]>(() => {
-    if (priceHistory.length === 0) return [];
-
-    // If no coins are explicitly tracked, use the first 5 available coins
-    let symbolsToChart: string[] = [];
-    if (trackedCoins.length === 0) {
-      symbolsToChart = priceHistory
-        .slice(0, 5)
-        .map((c) => c.symbol.toUpperCase());
-    } else {
-      symbolsToChart = trackedCoins.map((c) => c.symbol.toUpperCase());
-    }
-
-    if (symbolsToChart.length === 0) return [];
-
-    return priceHistory
-      .filter((item) => symbolsToChart.includes(item.symbol.toUpperCase()))
-      .map((item) => ({
-        timestamp: item.timestamp || new Date().toISOString(),
-        symbol: item.symbol,
-        price: item.price,
-        [`${item.symbol}-price`]: item.price,
-      }));
-  }, [priceHistory, trackedCoins]);
-
-  // Handlers
-  const handleAddTrackedCoin = useCallback((crypto: CryptoPriceData) => {
-    setTrackedCoins((prev) => {
-      const exists = prev.some((c) => c.id === crypto.id);
-      if (exists) {
-        return prev.filter((c) => c.id !== crypto.id);
-      }
-      return [
-        ...prev,
-        {
-          id: crypto.id,
-          symbol: crypto.symbol,
-          name: crypto.name,
-          price: crypto.price,
-          change24h: crypto.change24h,
-          pinned: false,
-        },
-      ];
-    });
-  }, []);
-
-  const handleRemoveTrackedCoin = useCallback((id: string) => {
-    setTrackedCoins((prev) => prev.filter((c) => c.id !== id));
-  }, []);
-
-  const handleTogglePinCoin = useCallback((id: string) => {
-    setTrackedCoins((prev) =>
-      prev.map((c) => (c.id === id ? { ...c, pinned: !c.pinned } : c))
-    );
-  }, []);
-
   const handleClearAlerts = useCallback(() => {
     setPriceAlerts([]);
   }, []);
@@ -234,11 +171,6 @@ export const EnhancedDashboard: React.FC<EnhancedDashboardProps> = ({
       [section]: !prev[section],
     }));
   }, []);
-
-  const getTrackedCoinSymbols = useMemo(
-    () => trackedCoins.map((c) => c.symbol),
-    [trackedCoins]
-  );
 
   return (
     <div className={styles.dashboard}>
@@ -296,21 +228,8 @@ export const EnhancedDashboard: React.FC<EnhancedDashboardProps> = ({
               <p className={styles.empty}>No crypto data available</p>
             ) : (
               cryptoData.map((crypto) => (
-                <div
-                  key={crypto.id}
-                  className={`${styles.priceCardWrapper} ${
-                    trackedCoins.some((c) => c.id === crypto.id)
-                      ? styles.tracked
-                      : ""
-                  }`}
-                >
-                  <PriceCard
-                    crypto={crypto}
-                    onClick={() => {
-                      handleAddTrackedCoin(crypto);
-                    }}
-                    showDetails={true}
-                  />
+                <div key={crypto.id} className={styles.priceCardWrapper}>
+                  <PriceCard crypto={crypto} showDetails={true} />
                 </div>
               ))
             )}
