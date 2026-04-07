@@ -16,7 +16,3 @@ export { Toast, ToastContainer } from "./Toast";
 export { PriceCard } from "./PriceCard";
 export type { CryptoPriceData } from "./PriceCard";
 export { AlertSection } from "./AlertSection";
-export { ChartSection } from "./ChartSection";
-export type { ChartDataPoint } from "./ChartSection";
-export { TrackedCoinsList } from "./TrackedCoinsList";
-export type { TrackedCoin } from "./TrackedCoinsList";
